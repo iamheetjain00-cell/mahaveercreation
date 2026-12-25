@@ -45,26 +45,96 @@ li{border-radius:4px}
 .info a{color:#f9e2a6}
 #collections,#wholesale{text-align:center}
 svg{display:block;margin:0 auto 1rem;max-width:100%}
-main section{margin-inline:auto}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap');
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap');
+:root{background:#042b33}
+body{background:#042b33;color:#efe8d8;font-weight:300;line-height:1.9}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;color:#e4c98e;letter-spacing:.04em}
+h1{font-size:clamp(2.8rem,7vw,5.2rem);line-height:1.08}
+h2{font-size:2.7rem}h3{font-size:1.7rem}
+header{background:linear-gradient(120deg,#021d23,#07505a);border-bottom:1px solid #e4c98e}
+.border{display:none}
+main section{margin-inline:auto;background:transparent;border:0;border-radius:0;padding-block:5.5rem}
+main section+section{border-top:1px solid #e4c98e55}
+h2::after{height:1px;width:64px;background:#e4c98e}
+.info>div,article{background:#07363f;border:1px solid #e4c98e77;outline:0;border-radius:2px;box-shadow:0 18px 40px #0004}
+article{border-radius:160px 160px 2px 2px}
+.silk{background:linear-gradient(160deg,#0000 40%,#0006),repeating-linear-gradient(100deg,var(--c) 0,#fff2 30px,var(--c) 55px,#0004 85px,var(--c) 110px),var(--c);border-bottom:2px solid #e4c98e}
+.btn{background:#e4c98e;color:#042b33;border-radius:0;text-transform:uppercase;font-size:.85rem;font-weight:700;letter-spacing:.16em;padding:1rem 2rem}
+input,textarea,select{background:transparent;border:0;border-bottom:1px solid #e4c98e88;border-radius:0;color:#efe8d8}
+select option{background:#07363f}
+footer{background:#021d23;border-top:1px solid #e4c98e}
+header::before{content:"";position:absolute;inset:14px;border:1px solid #e4c98e66;pointer-events:none}
+main section+section::before{content:"";display:block;height:40px;margin:-3rem auto 2.5rem;max-width:320px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='40' fill='none' stroke='%23e4c98e' stroke-width='1.3'%3E%3Cpath d='M160 4Q172 18 160 34Q148 18 160 4ZM160 34Q138 34 132 14Q152 16 160 34Q168 16 188 14Q182 34 160 34M10 26H118M202 26H310'/%3E%3C/svg%3E") center no-repeat}
+.info>div{position:relative}
+.info>div::before,.info>div::after{content:"\2726";position:absolute;color:#e4c98e;top:8px;left:12px}
+.info>div::after{top:auto;left:auto;bottom:8px;right:12px}
+body{background:#042b33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23e4c98e' stroke-opacity='.14'%3E%3Cpath d='M48 8Q62 34 48 48Q34 34 48 8ZM48 88Q34 62 48 48Q62 62 48 88ZM8 48Q34 34 48 48Q34 62 8 48ZM88 48Q62 62 48 48Q62 34 88 48Z'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='96' cy='0' r='10'/%3E%3Ccircle cx='0' cy='96' r='10'/%3E%3Ccircle cx='96' cy='96' r='10'/%3E%3C/svg%3E")}
+.border{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 3rem;padding:1.1rem 1rem;border-top:1px solid #e4c98e;background:#021d23;color:#e4c98e;text-transform:uppercase;letter-spacing:.18em;font-size:.8rem}
+main{position:relative;border-inline:14px solid transparent;border-image:repeating-linear-gradient(45deg,#e4c98e 0 3px,#07505a 3px 12px) 14}
+#collections,#contact{background:radial-gradient(circle at 50% 0,#0a5a6655,transparent 60%)}
+.info>div,article{outline:1px solid #e4c98e99;outline-offset:6px}
+.info{gap:2rem}
+footer{border-top:6px double #e4c98e}
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&display=swap');
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&display=swap');
+:root:root{background:#3d0712}
+body{background-color:#3d0712;color:#fbeccb}
+h1,h2,h3{font-family:Marcellus,serif;color:#f0d596}
+header{background:linear-gradient(115deg,#3d0712 0%,#7a1a2c 28%,#4a0a17 48%,#6e1423 72%,#35050f 100%)}
+nav{justify-content:center}
+nav .brand{width:100%;margin:0;text-align:center;font:400 clamp(4rem,14vw,7rem)/1.2 'Great Vibes',cursive;color:#f0d596}
+nav .brand small{display:block;font:400 1.3rem Marcellus,serif;letter-spacing:.6em;padding-left:.6em}
+header .wrap{text-align:center}
+.info>div,article{background:#520c1b;border-color:#f0d596}
+.silk{--c:#7a1a2c!important}
+#collections,#contact{background:radial-gradient(circle at 50% 0,#7a1a2c77,transparent 60%)}
+.border,footer{background:#2c040c;color:#f0d596}
+.btn{background:#f0d596;color:#3d0712}
+select option{background:#520c1b}
+main{border:0}
+#about h2{font-size:clamp(2.4rem,6vw,3.6rem)}
+#about .lead{font:400 clamp(1.4rem,3.5vw,2rem)/1.4 Marcellus,serif;color:#f0d596;text-wrap:balance}
+#occasions,#partner{text-align:center}
+#occasions>p,#partner>p{max-width:720px;margin-inline:auto}
+#faq{text-align:center}
+#collections>p,#wholesale p,#contact>p{max-width:720px;margin-inline:auto}
+main section{padding-block:3rem;margin-block:0}
+main section+section::before{margin:-1.5rem auto 1.5rem}
+#about,#serve{text-align:center}
+#about p{max-width:720px;margin-inline:auto}
+article p{padding:0 1.25rem}
+.border{display:block;height:auto;text-align:center;text-transform:none;letter-spacing:.03em;font:400 1.15rem/1.6 Marcellus,serif;padding:1.1rem 1.5rem;text-wrap:balance}
+header::before{display:none}
+.info>div,article{outline:0}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav><span class="brand">Mahaveer Creation</span><a href="#collections">Our collections</a><a href="#wholesale">Ordering</a><a href="#contact">Showroom</a></nav><h1>Timeless sarees,<br>offered at wholesale</h1><p>Art and fancy sarees from Bangalore for discerning retailers, boutiques and resellers.</p><a class="btn" href="#contact">Request wholesale pricing</a></div><div class="border"></div></header>
+<header><div class="wrap"><nav><span class="brand">Mahaveer<small>CREATION</small></span><a href="#collections">Our collections</a><a href="#wholesale">Ordering</a><a href="#contact">Visit us</a></nav><h1>The art of the saree,<br>curated for your business</h1><p>Wholesale art and fancy sarees from Bangalore, presented for discerning retailers, boutiques and resellers.</p><a class="btn" href="#contact">Request wholesale pricing</a></div><div class="border">Wholesalers of art and fancy sarees in Cubbonpet, Bangalore</div></header>
 <main>
-<section class="w" id="collections"><svg width="160" height="28" viewBox="0 0 160 28" fill="none" stroke="#f3cf7a" stroke-width="1.5" aria-hidden="true"><path d="M0 14H60M100 14H160M80 2L92 14L80 26L68 14Z"/><circle cx="80" cy="14" r="4" fill="#f3cf7a"/></svg><h2>Our collections</h2><p>Explore our wholesale range of art and fancy sarees. Current designs and pricing are available on request.</p><div class="two">
-<article><div class="silk" style="--c:#0f5a4a" aria-hidden="true"></div><h3>Art sarees</h3><p><a href="#contact">Enquire about this collection</a></p></article>
-<article><div class="silk" style="--c:#8a1f55" aria-hidden="true"></div><h3>Fancy sarees</h3><p><a href="#contact">Enquire about this collection</a></p></article>
+<section class="w" id="about"><h2>About Mahaveer Creation</h2><p class="lead">Your trusted starting point for wholesale art and fancy sarees.</p><p>Mahaveer Creation is a wholesale house for art and fancy sarees, based on Avenue Road Cross, Cubbonpet, Bangalore. We are built around the needs of the trade: retailers, boutiques and resellers who want sarees their customers will be proud to wear.</p><p>Every business buys differently. That is why we begin by understanding yours, including your customers, your price range and your season, and then guide you to the designs that suit it.</p><p>From everyday retail stock to festive and wedding season orders, we invite you to make Mahaveer Creation your sourcing partner.</p><div class="info"><div><h3>Focused range</h3><p>Art sarees and fancy sarees are our business, so your enquiry goes straight to the point.</p></div><div><h3>Trade first</h3><p>Our approach is designed around retailers, boutiques and resellers who buy to sell.</p></div><div><h3>Easy to reach</h3><p>Visit us in Cubbonpet, call us, email us or send your requirement on WhatsApp.</p></div></div></section>
+<section class="w" id="serve"><h2>Whom we serve</h2><div class="info"><div><h3>Retailers</h3><p>Stock your shop with art and fancy sarees selected to suit your customers and price range.</p></div><div><h3>Boutiques</h3><p>Explore designs that complement your boutique's individual style and clientele.</p></div><div><h3>Resellers</h3><p>Tell us your preferred categories and quantities, and request our wholesale pricing.</p></div></div></section>
+<section class="w" id="collections"><svg width="160" height="28" viewBox="0 0 160 28" fill="none" stroke="#f3cf7a" stroke-width="1.5" aria-hidden="true"><path d="M0 14H60M100 14H160M80 2L92 14L80 26L68 14Z"/><circle cx="80" cy="14" r="4" fill="#f3cf7a"/></svg><h2>Our collections</h2><p>Discover our art and fancy saree collections. Each season brings different requirements, so we encourage you to ask about the designs currently in stock. Current designs and trade pricing are available upon request.</p><div class="two">
+<article><div class="silk" style="--c:#0f5a4a" aria-hidden="true"></div><h3>Art sarees</h3><p>Elegant art sarees for your retail range. Ask us about current colours, designs and availability.</p><p><a href="#contact">Enquire about this collection</a></p></article>
+<article><div class="silk" style="--c:#8a1f55" aria-hidden="true"></div><h3>Fancy sarees</h3><p>Contemporary styles suited to celebrations and occasion wear. Ask us about the latest designs.</p><p><a href="#contact">Enquire about this collection</a></p></article>
 </div></section>
-<section id="wholesale"><div class="w"><svg width="160" height="28" viewBox="0 0 160 28" fill="none" stroke="#f3cf7a" stroke-width="1.5" aria-hidden="true"><path d="M0 14H60M100 14H160M80 2L92 14L80 26L68 14Z"/><circle cx="80" cy="14" r="4" fill="#f3cf7a"/></svg><h2>Placing an order</h2><p>Ordering with us involves three straightforward steps.</p>
-<div class="info"><div><h3>1. Enquire</h3><p>Share your preferred saree category and required quantity.</p></div><div><h3>2. Review</h3><p>Receive the available designs and our wholesale pricing.</p></div><div><h3>3. Confirm</h3><p>Confirm your order for collection, or enquire about delivery.</p></div></div></div></section>
-<section class="w" id="contact"><svg width="160" height="28" viewBox="0 0 160 28" fill="none" stroke="#f3cf7a" stroke-width="1.5" aria-hidden="true"><path d="M0 14H60M100 14H160M80 2L92 14L80 26L68 14Z"/><circle cx="80" cy="14" r="4" fill="#f3cf7a"/></svg><h2>Visit our showroom</h2>
-<p>We welcome retailers, boutique owners and resellers to view our art and fancy saree collections in person.</p>
+<section id="wholesale"><div class="w"><svg width="160" height="28" viewBox="0 0 160 28" fill="none" stroke="#f3cf7a" stroke-width="1.5" aria-hidden="true"><path d="M0 14H60M100 14H160M80 2L92 14L80 26L68 14Z"/><circle cx="80" cy="14" r="4" fill="#f3cf7a"/></svg><h2>Placing an order</h2><p>A seamless three-step process, from initial enquiry to confirmed order. Clear communication at each stage helps you plan your stock with confidence.</p>
+<div class="info"><div><h3>1. Enquire</h3><p>Specify your preferred saree category and anticipated quantity.</p></div><div><h3>2. Review</h3><p>Evaluate the available designs alongside our wholesale pricing.</p></div><div><h3>3. Confirm</h3><p>Finalise your selection for collection, or consult us regarding delivery.</p></div></div></div></section>
+<section class="w" id="occasions"><h2>Sarees for every occasion</h2><p>Your customers shop for many moments. Plan your stock around them, and tell us which ones matter most to your business.</p><div class="info"><div><h3>Weddings</h3><p>Ask us for richer styles suited to ceremonies, receptions and family celebrations.</p></div><div><h3>Festivals</h3><p>Prepare early for the festive calendar with colours and designs that feel special.</p></div><div><h3>Everyday and work</h3><p>Enquire about comfortable, easy styles for regular wear and repeat purchases.</p></div><div><h3>Gifting</h3><p>Share your budget and quantity, and ask about sarees suitable for gifts and functions.</p></div></div></section>
+<section class="w" id="faq"><h2>Frequently asked questions</h2><div class="info"><div><h3>Who can order?</h3><p>We welcome enquiries from retailers, boutiques and resellers looking to buy art and fancy sarees at wholesale.</p></div><div><h3>How are prices shared?</h3><p>Share your preferred category and quantity, and request our current wholesale pricing by phone or WhatsApp.</p></div><div><h3>Can I see the sarees?</h3><p>Yes. You are welcome to visit our store on Avenue Road Cross and view the collections in person.</p></div><div><h3>Do you deliver?</h3><p>Please contact us with your location, and we will confirm the delivery options available for your order.</p></div></div></section>
+<section class="w" id="partner"><h2>Let us grow together</h2><p>A strong saree business begins with a dependable understanding between buyer and supplier. Tell us what your customers look for, what you wish to stock and when you need it. Our team will respond with the designs and wholesale pricing relevant to your enquiry.</p><a class="btn" href="#contact">Begin your enquiry</a></section>
+<section class="w" id="contact"><svg width="160" height="28" viewBox="0 0 160 28" fill="none" stroke="#f3cf7a" stroke-width="1.5" aria-hidden="true"><path d="M0 14H60M100 14H160M80 2L92 14L80 26L68 14Z"/><circle cx="80" cy="14" r="4" fill="#f3cf7a"/></svg><h2>Visit our store</h2>
+<p>We cordially invite retailers, boutique proprietors and resellers to experience our collections in person.</p>
 <div class="info">
 <div><h3>Address</h3><p>Shanti Aura, #6/1, 2nd Floor, Sanjeev Naik Lane, Near Hotel Ganesh Prasad, Avenue Road Cross, Cubbonpet, Bangalore 560002, Karnataka</p><a href="https://www.google.com/maps/search/?api=1&query=Shanti+Aura+Sanjeev+Naik+Lane+Cubbonpet+Bangalore+560002" target="_blank" rel="noopener">View on map</a></div>
 <div><h3>Telephone</h3><p><a href="tel:+919886573080">+91 98865 73080</a><br><a href="tel:+916362194171">+91 63621 94171</a></p><a href="https://wa.me/919886573080" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
 <div><h3>Email</h3><p><a href="mailto:mc.mahaveercreation@gmail.com">mc.mahaveercreation<wbr>@gmail.com</a></p></div>
 </div>
-<h3>Send a wholesale enquiry</h3>
+<h3>Submit a trade enquiry</h3>
 <form id="f"><label>Name<input id="n" required></label><label>Saree category<select id="t"><option>Art sarees</option><option>Fancy sarees</option></select></label><label>Quantity and requirements<textarea id="d" rows="3"></textarea></label><button class="btn">Send enquiry on WhatsApp</button><p id="s" role="status"></p></form>
 </section>
 </main>
@@ -79,8 +149,9 @@ document.getElementById("f").addEventListener("submit", e => {
   const msg = `Hello, I am ${v("n")}. I am interested in ${v("t")}. ${v("d")}`;
   const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   s.innerHTML = "";
-  const a = Object.assign(document.createElement("a"), {href: url, target: "_blank", rel: "noopener", textContent: "Open WhatsApp to send your enquiry"});
+  const a = Object.assign(document.createElement("a"), {href: url, target: "_blank", rel: "noopener", textContent: "If WhatsApp did not open, tap here"});
   s.append(a);
+  if (!window.open(url, "_blank")) window.location.href = url;
 });
 </script>
 </body>
