@@ -111,10 +111,15 @@ article p{padding:0 1.25rem}
 .border{display:block;height:auto;text-align:center;text-transform:none;letter-spacing:.03em;font:400 1.15rem/1.6 Marcellus,serif;padding:1.1rem 1.5rem;text-wrap:balance}
 header::before{display:none}
 .info>div,article{outline:0}
+#catalogue{text-align:center}
+#grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:2rem}
+#grid figure{margin:0;border:1px solid #f0d596;padding:10px;background:#520c1b}
+#grid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+#grid figcaption{margin:.7rem 0;font-family:Marcellus,serif;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav><span class="brand">Mahaveer<small>CREATION</small></span><a href="#collections">Our collections</a><a href="#wholesale">Ordering</a><a href="#contact">Visit us</a></nav><h1>The art of the saree,<br>curated for your business</h1><p>Wholesale art and fancy sarees from Bangalore, presented for discerning retailers, boutiques and resellers.</p><a class="btn" href="#contact">Request wholesale pricing</a></div><div class="border">Wholesalers of art and fancy sarees in Cubbonpet, Bangalore</div></header>
+<header><div class="wrap"><nav><span class="brand">Mahaveer<small>CREATION</small></span><a href="#collections">Our collections</a><a href="#catalogue">Catalogue</a><a href="#wholesale">Ordering</a><a href="#contact">Visit us</a></nav><h1>The art of the saree,<br>curated for your business</h1><p>Wholesale art and fancy sarees from Bangalore, presented for discerning retailers, boutiques and resellers.</p><a class="btn" href="#contact">Request wholesale pricing</a></div><div class="border">Wholesalers of art and fancy sarees in Cubbonpet, Bangalore</div></header>
 <main>
 <section class="w" id="about"><h2>About Mahaveer Creation</h2><p class="lead">Your trusted starting point for wholesale art and fancy sarees.</p><p>Mahaveer Creation is a wholesale house for art and fancy sarees, based on Avenue Road Cross, Cubbonpet, Bangalore. We are built around the needs of the trade: retailers, boutiques and resellers who want sarees their customers will be proud to wear.</p><p>Every business buys differently. That is why we begin by understanding yours, including your customers, your price range and your season, and then guide you to the designs that suit it.</p><p>From everyday retail stock to festive and wedding season orders, we invite you to make Mahaveer Creation your sourcing partner.</p><div class="info"><div><h3>Focused range</h3><p>Art sarees and fancy sarees are our business, so your enquiry goes straight to the point.</p></div><div><h3>Trade first</h3><p>Our approach is designed around retailers, boutiques and resellers who buy to sell.</p></div><div><h3>Easy to reach</h3><p>Visit us in Cubbonpet, call us, email us or send your requirement on WhatsApp.</p></div></div></section>
 <section class="w" id="serve"><h2>Whom we serve</h2><div class="info"><div><h3>Retailers</h3><p>Stock your shop with art and fancy sarees selected to suit your customers and price range.</p></div><div><h3>Boutiques</h3><p>Explore designs that complement your boutique's individual style and clientele.</p></div><div><h3>Resellers</h3><p>Tell us your preferred categories and quantities, and request our wholesale pricing.</p></div></div></section>
@@ -124,6 +129,7 @@ header::before{display:none}
 </div></section>
 <section id="wholesale"><div class="w"><svg width="160" height="28" viewBox="0 0 160 28" fill="none" stroke="#f3cf7a" stroke-width="1.5" aria-hidden="true"><path d="M0 14H60M100 14H160M80 2L92 14L80 26L68 14Z"/><circle cx="80" cy="14" r="4" fill="#f3cf7a"/></svg><h2>Placing an order</h2><p>A seamless three-step process, from initial enquiry to confirmed order. Clear communication at each stage helps you plan your stock with confidence.</p>
 <div class="info"><div><h3>1. Enquire</h3><p>Specify your preferred saree category and anticipated quantity.</p></div><div><h3>2. Review</h3><p>Evaluate the available designs alongside our wholesale pricing.</p></div><div><h3>3. Confirm</h3><p>Finalise your selection for collection, or consult us regarding delivery.</p></div></div></div></section>
+<section class="w" id="catalogue"><h2>Product catalogue</h2><p>Browse our latest sarees and enquire about any design on WhatsApp.</p><div id="grid"></div><p id="cmsg" role="status">Loading the catalogue…</p></section>
 <section class="w" id="occasions"><h2>Sarees for every occasion</h2><p>Your customers shop for many moments. Plan your stock around them, and tell us which ones matter most to your business.</p><div class="info"><div><h3>Weddings</h3><p>Ask us for richer styles suited to ceremonies, receptions and family celebrations.</p></div><div><h3>Festivals</h3><p>Prepare early for the festive calendar with colours and designs that feel special.</p></div><div><h3>Everyday and work</h3><p>Enquire about comfortable, easy styles for regular wear and repeat purchases.</p></div><div><h3>Gifting</h3><p>Share your budget and quantity, and ask about sarees suitable for gifts and functions.</p></div></div></section>
 <section class="w" id="faq"><h2>Frequently asked questions</h2><div class="info"><div><h3>Who can order?</h3><p>We welcome enquiries from retailers, boutiques and resellers looking to buy art and fancy sarees at wholesale.</p></div><div><h3>How are prices shared?</h3><p>Share your preferred category and quantity, and request our current wholesale pricing by phone or WhatsApp.</p></div><div><h3>Can I see the sarees?</h3><p>Yes. You are welcome to visit our store on Avenue Road Cross and view the collections in person.</p></div><div><h3>Do you deliver?</h3><p>Please contact us with your location, and we will confirm the delivery options available for your order.</p></div></div></section>
 <section class="w" id="partner"><h2>Let us grow together</h2><p>A strong saree business begins with a dependable understanding between buyer and supplier. Tell us what your customers look for, what you wish to stock and when you need it. Our team will respond with the designs and wholesale pricing relevant to your enquiry.</p><a class="btn" href="#contact">Begin your enquiry</a></section>
@@ -153,6 +159,31 @@ document.getElementById("f").addEventListener("submit", e => {
   s.append(a);
   if (!window.open(url, "_blank")) window.location.href = url;
 });
+</script>
+<script>
+(async () => {
+  const REPO = "iamheetjain00-cell/mahaveercreation";
+  const grid = document.getElementById("grid"), msg = document.getElementById("cmsg");
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/photos`);
+    if (r.status === 404) { msg.textContent = "Our catalogue is being prepared. Please contact us for current designs."; return; }
+    if (!r.ok) throw new Error(r.status);
+    const files = (await r.json()).filter(f => /\.(jpe?g|png|webp)$/i.test(f.name));
+    for (const f of files) {
+      const name = f.name.replace(/\.[^.]+$/, "");
+      const card = document.createElement("figure");
+      const img = Object.assign(document.createElement("img"), {src: "photos/" + encodeURIComponent(f.name), alt: name, loading: "lazy"});
+      const cap = Object.assign(document.createElement("figcaption"), {textContent: name});
+      const a = Object.assign(document.createElement("a"), {className: "btn", textContent: "Enquire", target: "_blank", rel: "noopener",
+        href: "https://wa.me/919886573080?text=" + encodeURIComponent("Hello, I am interested in this saree: " + name)});
+      card.append(img, cap, a);
+      grid.append(card);
+    }
+    msg.textContent = files.length ? "" : "Our catalogue is being prepared. Please contact us for current designs.";
+  } catch (e) {
+    msg.textContent = "The catalogue could not be loaded just now. Please contact us for current designs.";
+  }
+})();
 </script>
 </body>
 </html>
