@@ -165,14 +165,17 @@ document.getElementById("f").addEventListener("submit", e => {
   const REPO = "iamheetjain00-cell/mahaveercreation";
   const grid = document.getElementById("grid"), msg = document.getElementById("cmsg");
   try {
-    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/photos`);
-    if (r.status === 404) { msg.textContent = "Our catalogue is being prepared. Please contact us for current designs."; return; }
-    if (!r.ok) throw new Error(r.status);
-    const files = (await r.json()).filter(f => /\.(jpe?g|png|webp)$/i.test(f.name));
+    const list = async path => {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`);
+      if (r.status === 404) return [];
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    };
+    const files = [...await list(""), ...await list("photos")].filter(f => f.type === "file" && /\.(jpe?g|png|webp)$/i.test(f.name));
     for (const f of files) {
       const name = f.name.replace(/\.[^.]+$/, "");
       const card = document.createElement("figure");
-      const img = Object.assign(document.createElement("img"), {src: "photos/" + encodeURIComponent(f.name), alt: name, loading: "lazy"});
+      const img = Object.assign(document.createElement("img"), {src: f.path.split("/").map(encodeURIComponent).join("/"), alt: name, loading: "lazy"});
       const cap = Object.assign(document.createElement("figcaption"), {textContent: name});
       const a = Object.assign(document.createElement("a"), {className: "btn", textContent: "Enquire", target: "_blank", rel: "noopener",
         href: "https://wa.me/919886573080?text=" + encodeURIComponent("Hello, I am interested in this saree: " + name)});
