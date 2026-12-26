@@ -122,6 +122,14 @@ header::before{display:none}
 .cat{font:inherit;color:inherit;cursor:pointer;background:#520c1b;border:1px solid #f0d596;padding:10px}
 .cat strong,.cat span{display:block;margin-top:.5rem}
 #grid .rate{margin:0 0 .8rem;font-size:1.3rem;color:#f0d596}
+#cartbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30}
+#cart{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;width:min(360px,calc(100% - 32px));max-height:65vh;overflow:auto;background:#3d0712;color:#fbeccb;border:1px solid #f0d596;padding:1.2rem}
+#cart[hidden],#cart [hidden]{display:none}
+#cart .line{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
+#cart .line span{flex:1}
+#cart .line button{width:2.2rem;height:2.2rem;background:#f0d596;color:#3d0712;border:0;font-size:1.2rem;cursor:pointer}
+#cart>.btn{width:100%;margin-top:.5rem}
+#grid figure .btn{display:block;width:100%;margin-top:.5rem;text-align:center}
 </style>
 </head>
 <body>
@@ -204,6 +212,7 @@ document.getElementById("f").addEventListener("submit", e => {
         card.append(photo(f, title(f)), el("figcaption", {textContent: title(f)}), el("p", {className: "rate", textContent: price(f) ? "₹" + price(f) : "Rate on request"}),
           el("a", {className: "btn", textContent: "Enquire", target: "_blank", rel: "noopener",
             href: "https://wa.me/919886573080?text=" + encodeURIComponent("Hello, I am interested in this saree: " + title(f) + (price(f) ? " (₹" + price(f) + ")" : ""))}));
+        card.append(el("button", {type: "button", className: "btn add", textContent: "Add to cart", onclick: () => window.addToCart(title(f), Number(price(f)) || 0)}));
         grid.append(card);
       }
       msg.textContent = items.length ? "" : "No matching sarees. Please contact us for more designs.";
@@ -244,6 +253,59 @@ document.getElementById("f").addEventListener("submit", e => {
   } catch (e) {
     msg.textContent = "The catalogue could not be loaded just now. Please contact us for current designs.";
   }
+})();
+</script>
+<button type="button" id="cartbtn" class="btn">Cart (0)</button>
+<aside id="cart" hidden aria-label="Your cart">
+<h3>Your cart</h3><div id="lines"></div><p id="total"></p>
+<button type="button" class="btn" id="order">Send order on WhatsApp</button>
+<button type="button" class="btn" id="close">Close</button>
+</aside>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let cart = {};
+  try { cart = JSON.parse(localStorage.getItem("mc-cart")) || {}; } catch (e) {}
+  const total = () => Object.values(cart).reduce((s, i) => s + i.qty * i.rate, 0);
+  const unpriced = () => Object.values(cart).some(i => !i.rate);
+  const totalText = () => "Total: ₹" + total() + (unpriced() ? " + items with rate on request" : "");
+  function draw() {
+    try { localStorage.setItem("mc-cart", JSON.stringify(cart)); } catch (e) {}
+    const names = Object.keys(cart);
+    $("cartbtn").textContent = "Cart (" + names.reduce((s, n) => s + cart[n].qty, 0) + ")";
+    $("lines").textContent = names.length ? "" : "Your cart is empty.";
+    for (const n of names) {
+      const row = document.createElement("div");
+      row.className = "line";
+      const label = document.createElement("span");
+      label.textContent = n + (cart[n].rate ? " · ₹" + cart[n].rate : " · rate on request");
+      const step = (text, d) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = text;
+        b.setAttribute("aria-label", (d > 0 ? "Add one " : "Remove one ") + n);
+        b.onclick = () => { cart[n].qty += d; if (cart[n].qty < 1) delete cart[n]; draw(); };
+        return b;
+      };
+      const q = document.createElement("b");
+      q.textContent = cart[n].qty;
+      row.append(label, step("−", -1), q, step("+", 1));
+      $("lines").append(row);
+    }
+    $("total").textContent = names.length ? totalText() : "";
+    $("order").hidden = !names.length;
+  }
+  window.addToCart = (name, rate) => {
+    cart[name] = {qty: (cart[name] ? cart[name].qty : 0) + 1, rate};
+    draw();
+  };
+  $("cartbtn").onclick = () => { $("cart").hidden = !$("cart").hidden; };
+  $("close").onclick = () => { $("cart").hidden = true; };
+  $("order").onclick = () => {
+    const list = Object.entries(cart).map(([n, i]) => n + " x " + i.qty + (i.rate ? " @ ₹" + i.rate : " (rate on request)")).join("\n");
+    const url = "https://wa.me/919886573080?text=" + encodeURIComponent("Hello, I would like to order:\n" + list + "\n" + totalText());
+    if (!window.open(url, "_blank")) window.location.href = url;
+  };
+  draw();
 })();
 </script>
 </body>
