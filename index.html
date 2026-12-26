@@ -121,6 +121,7 @@ header::before{display:none}
 #catalogue>.btn{margin:1rem auto}
 .cat{font:inherit;color:inherit;cursor:pointer;background:#520c1b;border:1px solid #f0d596;padding:10px}
 .cat strong,.cat span{display:block;margin-top:.5rem}
+#grid .rate{margin:0 0 .8rem;font-size:1.3rem;color:#f0d596}
 </style>
 </head>
 <body>
@@ -172,7 +173,17 @@ document.getElementById("f").addEventListener("submit", e => {
   const grid = document.getElementById("grid"), msg = document.getElementById("cmsg");
   const el = (tag, props) => Object.assign(document.createElement(tag), props);
   const src = f => f.path.split("/").map(encodeURIComponent).join("/");
-  const title = f => f.name.replace(/\.[^.]+$/, "");
+  const base = f => f.name.replace(/\.[^.]+$/, "");
+  const RATES = {
+    "pani silk meena jaal": 1545,
+    "assam silk checks": 975,
+    "assam silk butta": 975,
+    "weaving butta": 595,
+    "weaving butta 2": 595,
+    "weaving butta 3": 595
+  };
+  const price = f => (base(f).match(/\bRs\.?\s*(\d+)/i) || [])[1] || RATES[base(f).trim().toLowerCase()];
+  const title = f => base(f).replace(/\s*\bRs\.?\s*\d+/i, "").trim();
   const group = f => title(f).trim().split(/\s+/).slice(0, 2).join(" ");
   let files = [], current = "", limit = 12;
   const search = el("input", {type: "search", id: "q", placeholder: "Search sarees, e.g. Pani Silk"});
@@ -190,9 +201,9 @@ document.getElementById("f").addEventListener("submit", e => {
     if (q || current) {
       for (const f of items.slice(0, limit)) {
         const card = el("figure", {});
-        card.append(photo(f, title(f)), el("figcaption", {textContent: title(f)}),
+        card.append(photo(f, title(f)), el("figcaption", {textContent: title(f)}), el("p", {className: "rate", textContent: price(f) ? "₹" + price(f) : "Rate on request"}),
           el("a", {className: "btn", textContent: "Enquire", target: "_blank", rel: "noopener",
-            href: "https://wa.me/919886573080?text=" + encodeURIComponent("Hello, I am interested in this saree: " + title(f))}));
+            href: "https://wa.me/919886573080?text=" + encodeURIComponent("Hello, I am interested in this saree: " + title(f) + (price(f) ? " (₹" + price(f) + ")" : ""))}));
         grid.append(card);
       }
       msg.textContent = items.length ? "" : "No matching sarees. Please contact us for more designs.";
