@@ -128,6 +128,9 @@ header::before{display:none}
 #cart .line{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
 #cart .line span{flex:1}
 #cart .line button{width:2.2rem;height:2.2rem;background:#f0d596;color:#3d0712;border:0;font-size:1.2rem;cursor:pointer}
+#cart .line{flex-wrap:wrap}
+#cart .line span{flex:1 0 100%}
+#cart .line input.qty{width:6rem;height:2.2rem;padding:.2rem;text-align:center;font:inherit;background:#fff;color:#3d0712;border:1px solid #f0d596;border-radius:0}
 #cart>.btn{width:100%;margin-top:.5rem}
 #grid figure .btn{display:block;width:100%;margin-top:.5rem;text-align:center}
 </style>
@@ -286,8 +289,15 @@ document.getElementById("f").addEventListener("submit", e => {
         b.onclick = () => { cart[n].qty += d; if (cart[n].qty < 1) delete cart[n]; draw(); };
         return b;
       };
-      const q = document.createElement("b");
-      q.textContent = cart[n].qty;
+      const q = document.createElement("input");
+      q.type = "number"; q.min = "1"; q.step = "1"; q.inputMode = "numeric"; q.className = "qty";
+      q.value = cart[n].qty;
+      q.setAttribute("aria-label", "Quantity of " + n);
+      q.onchange = () => {
+        const v = Math.floor(Number(q.value));
+        if (v >= 1) { cart[n].qty = Math.min(v, 99999); }
+        draw();
+      };
       row.append(label, step("−", -1), q, step("+", 1));
       $("lines").append(row);
     }
