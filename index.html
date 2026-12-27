@@ -72,10 +72,21 @@ header .wrap>p{font-size:clamp(1.05rem,2.4vw,1.25rem);max-width:780px;margin-bot
 #coll .rate{display:none}
 #coll figcaption{font:400 1rem/1.3 Marcellus,serif;margin-top:.6rem}
 #coll .btn{padding:.45rem;font-size:.68rem;text-align:center}
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);color:var(--gold);cursor:pointer;animation:introout .8s ease 2.4s forwards}
+#intro b{font:400 clamp(4.5rem,18vw,9rem)/1.2 'Great Vibes',cursive;animation:rise 1.1s ease both}
+#intro i{width:180px;height:1px;background:var(--gold);margin:.3rem 0 1rem;animation:draw .9s ease .7s both}
+#intro small{font:400 1.2rem Marcellus,serif;letter-spacing:.7em;padding-left:.7em;animation:rise .9s ease 1s both}
+#intro em{font:400 1.05rem/1.6 Marcellus,serif;font-style:normal;letter-spacing:.08em;color:var(--ink);text-align:center;padding:0 1.5rem;margin-top:1.4rem;animation:rise .9s ease 1.5s both}
+#intro{animation-delay:3.4s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes introout{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 
 </head>
 <body>
+<div id="intro" aria-hidden="true" onclick="this.remove()"><b>Mahaveer</b><i></i><small>CREATION</small><em>Established 2005 · Cubbonpet, Bangalore</em></div>
 <header><div class="wrap"><nav><span class="brand">Mahaveer<small>CREATION</small></span><a href="#collections">Our collections</a><a href="#catalogue">Catalogue</a><a href="#wholesale">Ordering</a><a href="#contact">Visit us</a></nav><h1>The art of the saree, <br>curated for your business</h1><p>Wholesale art and fancy sarees from Bangalore, presented for discerning retailers, boutiques and resellers. Discover graceful weaves, rich colours and timeless designs, chosen to help your collection stand out in every season, from everyday elegance to festive and wedding celebrations.</p><a class="btn" href="#contact">Request wholesale pricing</a> <a class="btn" href="#catalogue">View catalogue</a></div><div class="border">Wholesalers of art and fancy sarees in Cubbonpet, Bangalore</div></header>
 <main>
 <section class="w" id="about"><h2>About us</h2><p>Mahaveer Creation is a wholesale house for art and fancy sarees in Cubbonpet, Bangalore, serving retailers, boutiques and resellers with a variety of designs and colours.</p><p>Every business buys differently. Tell us about your customers, price range and season, and we will guide you to the designs that suit them.</p></section>
