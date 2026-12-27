@@ -128,6 +128,34 @@ header::before{display:none}
 #cart .line{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
 #cart .line span{flex:1}
 #cart .line button{width:2.2rem;height:2.2rem;background:#f0d596;color:#3d0712;border:0;font-size:1.2rem;cursor:pointer}
+#f{max-width:600px;margin:1.5rem auto 0;padding:clamp(1.25rem,5vw,2.5rem);background:#520c1b;border:1px solid #f0d596;border-radius:6px;gap:1.3rem;text-align:left;box-shadow:0 20px 50px #0005}
+#f label{display:block;font:400 .85rem Marcellus,serif;letter-spacing:.14em;text-transform:uppercase;color:#f0d596}
+#f input,#f select,#f textarea{display:block;width:100%;margin-top:.45rem;height:3rem;padding:.6rem .9rem;font:300 1rem Jost,Mulish,sans-serif;letter-spacing:0;text-transform:none;background:#fffaf0;color:#3d0712;border:1px solid #c9a55c;border-radius:4px}
+#f textarea{height:6.5rem}
+#f :focus-visible{outline:2px solid #fff;outline-offset:2px}
+#f .qrow{margin-top:-.85rem;justify-content:flex-start}
+#f .qrow button{flex:0 0 3rem;height:3rem;border-radius:4px}
+#f .qrow input{width:8rem;margin:0;text-align:center}
+#f>.btn{width:100%;padding:1.1rem;margin-top:.4rem}
+#f #s{margin:0;text-align:center}
+#f{outline:1px solid #f0d59688;outline-offset:-9px;border-top:5px solid #f0d596;background:linear-gradient(160deg,#5e1020,#3d0712)}
+#f .fnote{margin:0 0 .4rem;text-align:center;font:400 1.2rem/1.5 Marcellus,serif;color:#fbeccb;padding-bottom:1.1rem;border-bottom:1px solid #f0d59655}
+@media(min-width:640px){#f{max-width:720px;grid-template-columns:1fr 1fr}#f>*{grid-column:1/-1}}
+#f>.btn{text-transform:uppercase;letter-spacing:.16em;font-weight:700}
+#grid{gap:2rem}
+#grid .cat,#grid figure{background:linear-gradient(160deg,#5e1020,#3d0712);border:1px solid #f0d596;border-radius:6px;padding:12px;box-shadow:0 16px 36px #0005;transition:transform .2s}
+#grid .cat:hover,#grid figure:hover{transform:translateY(-4px)}
+#grid img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#f4efe6;border-radius:3px}
+#grid figure{display:flex;flex-direction:column}
+#grid figcaption,#grid .cat strong{margin:1rem 0 .3rem;font:400 1.3rem Marcellus,serif;color:#fbeccb;letter-spacing:.03em}
+#grid .cat span{color:#f0d596;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+#grid figure .btn{padding:.8rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+#grid figure .btn:not(.add){background:transparent;color:#f0d596;border:1px solid #f0d596}
+#grid figure .rate{margin-top:auto}
+#q{width:100%;height:3rem;padding:0 1.2rem;font:inherit;background:#fffaf0;color:#3d0712;border:1px solid #c9a55c;border-radius:4px}
+.qrow{display:flex;gap:.5rem}
+.qrow button{flex:0 0 3rem;background:#f0d596;color:#3d0712;border:0;font-size:1.4rem;cursor:pointer}
+#f .qrow input{width:8rem;text-align:center}
 #cart .line{flex-wrap:wrap}
 #cart .line span{flex:1 0 100%}
 #cart .line input.qty{width:6rem;height:2.2rem;padding:.2rem;text-align:center;font:inherit;background:#fff;color:#3d0712;border:1px solid #f0d596;border-radius:0}
@@ -159,7 +187,9 @@ header::before{display:none}
 </div>
 <iframe title="Map showing Shanti Aura, Cubbonpet" src="https://maps.google.com/maps?q=12.9710972,77.5812111&z=18&output=embed" loading="lazy" style="width:100%;height:360px;border:1px solid #f0d596;margin-bottom:2.5rem"></iframe>
 <h3>Submit a trade enquiry</h3>
-<form id="f"><label>Name<input id="n" required></label><label>Saree category<select id="t"><option>Art sarees</option><option>Fancy sarees</option></select></label><label>Quantity and requirements<textarea id="d" rows="3"></textarea></label><button class="btn">Send enquiry on WhatsApp</button><p id="s" role="status"></p></form>
+<form id="f"><p class="fnote">Tell us what you need and we will reply with designs and wholesale pricing.</p><label>Name<input id="n" required></label><label>Saree type<select id="st"><option value="">Any / not sure</option><option>Assam Silk Butta</option><option>Assam Silk Checks</option><option>Pani Silk Butta Kuch</option><option>Pani Silk Meena Jaal</option><option>Weaving Butta</option><option>Weaving Butta 2</option><option>Weaving Butta 3</option></select></label><label for="qn">Quantity</label>
+<div class="qrow"><button type="button" aria-label="Decrease quantity" onclick="const q=document.getElementById('qn');q.value=Math.max(1,(Math.floor(+q.value)||1)-1)">−</button><input id="qn" type="number" min="1" step="1" inputmode="numeric" value="1" required><button type="button" aria-label="Increase quantity" onclick="const q=document.getElementById('qn');q.value=(Math.floor(+q.value)||0)+1">+</button></div>
+<label>Other requirements<textarea id="d" rows="3"></textarea></label><button class="btn">Send enquiry on WhatsApp</button><p id="s" role="status"></p></form>
 </section>
 </main>
 <footer><div class="w">Mahaveer Creation, saree wholesale, Bangalore<br>GSTIN: 29AEPPA9937B1ZA</div></footer>
@@ -170,7 +200,7 @@ document.getElementById("f").addEventListener("submit", e => {
   const v = id => document.getElementById(id).value;
   const s = document.getElementById("s");
   if (!WHATSAPP) { s.textContent = "The shop’s WhatsApp number has not been added yet, so nothing was sent."; return; }
-  const msg = `Hello, I am ${v("n")}. I am interested in ${v("t")}. ${v("d")}`;
+  const msg = `Hello, I am ${v("n")}. I am interested in ${v("st") || "your sarees"}. Quantity: ${v("qn")}. ${v("d")}`;
   const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   s.innerHTML = "";
   const a = Object.assign(document.createElement("a"), {href: url, target: "_blank", rel: "noopener", textContent: "If WhatsApp did not open, tap here"});
@@ -247,6 +277,11 @@ document.getElementById("f").addEventListener("submit", e => {
     };
     files = [...await list(""), ...await list("photos")].filter(f => f.type === "file" && /\.(jpe?g|png|webp)$/i.test(f.name));
     if (!files.length) { msg.textContent = "Our catalogue is being prepared. Please contact us for current designs."; return; }
+    const types = document.getElementById("st");
+    const have = new Set([...types.options].map(o => o.textContent));
+    const live = new Set(files.map(title));
+    for (const o of [...types.options]) if (o.value !== "" && !live.has(o.textContent)) o.remove();
+    for (const name of live) if (!have.has(name)) types.append(el("option", {textContent: name}));
     grid.before(search, back);
     grid.after(more);
     search.oninput = () => { limit = 12; render(); };
